@@ -3,7 +3,7 @@ import { reverseString } from './reverseString';
 
 describe('reverseString', () => {
   test('reverses a standard string', () => {
-    expect(reverseString('torrevieja')).toBe('ajeiverrot');
+    expect(reverseString('lisbon')).toBe('nobsil');
   });
 
   test('reverses a string with spaces and punctuation', () => {
