@@ -13,4 +13,14 @@ module.exports = [
       },
     },
   },
+  {
+    files: ['src/**/*.js'],
+    languageOptions: {
+      sourceType: 'module',
+      globals: {
+        ...globals.node,
+        ...globals.jest,
+      },
+    },
+  },
 ];
