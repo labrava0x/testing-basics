@@ -1,4 +1,5 @@
 const js = require('@eslint/js');
+const globals = require('globals');
 
 module.exports = [
   js.configs.recommended,
@@ -7,10 +8,8 @@ module.exports = [
     languageOptions: {
       sourceType: 'commonjs',
       globals: {
-        require: 'readonly',
-        module: 'readonly',
-        process: 'readonly',
-        __dirname: 'readonly',
+        ...globals.node,
+        ...globals.jest,
       },
     },
   },
