@@ -1,5 +1,5 @@
 import { describe, expect, test } from '@jest/globals';
-import { analyzeArray } from './analyzeArray';
+import { analyzeArray } from './analyze.array';
 
 describe('analyzeArray', () => {
   test('analyzes an array of positive numbers', () => {

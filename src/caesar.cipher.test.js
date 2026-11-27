@@ -1,20 +1,21 @@
 import { describe, expect, test } from '@jest/globals';
-import { caesarCipher } from './caesarCipher';
+import { caesarCipher } from './caesar.cipher';
 
 describe('caesarCipher', () => {
-  test('wraps from z to a', () => {
+  test('wraps lowercase letters from z to a', () => {
     expect(caesarCipher('xyz', 3)).toBe('abc');
   });
 
-  test('preserves character case', () => {
+  test('preserves original letter case', () => {
     expect(caesarCipher('HeLLo', 3)).toBe('KhOOr');
   });
 
   test('leaves punctuation, spaces, and non-alphabetical characters unchanged', () => {
     expect(caesarCipher('Hello, World!', 3)).toBe('Khoor, Zruog!');
+    expect(caesarCipher('123 - @#!', 5)).toBe('123 - @#!');
   });
 
-  test('handles negative shifts and shifts larger than 26', () => {
+  test('handles negative and large shift values', () => {
     expect(caesarCipher('abc', -3)).toBe('xyz');
     expect(caesarCipher('abc', 29)).toBe('def');
   });
